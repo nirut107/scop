@@ -88,8 +88,16 @@ void processInput(GLFWwindow *window)
 int main() {
 
     t_obj_data  model = parse_obj("teapot.obj");
+    t_material  mat;
     printf("Successfully loaded %d vertices and %d faces.\n", model.v_count, model.f_count);
-    t_material  mat = parse_mtl("teapot2.mtl");
+    if (model.mtl_filename != NULL) {
+        printf("Material library specified: %s\n", model.mtl_filename);
+        mat = parse_mtl(model.mtl_filename);
+    } else {
+        printf("No material library specified in the OBJ file.\n");
+        mat = parse_mtl("teapot2.mtl");
+    }
+    
 
     if (!glfwInit()) return -1;
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
@@ -111,7 +119,7 @@ int main() {
 
     glEnable(GL_DEPTH_TEST);
 
-    GLuint shaderProgram = compile_shaders();
+    
 
     GLuint VAO, VBO, EBO;
     glGenVertexArrays(1, &VAO);
@@ -141,6 +149,8 @@ int main() {
     glEnableVertexAttribArray(0);
     // GLuint colorLoc = glGetUniformLocation(shaderProgram, "materialColor");
 
+
+    GLuint shaderProgram = compile_shaders();
     GLint kaLoc = glGetUniformLocation(shaderProgram, "Ka");
     GLint kdLoc = glGetUniformLocation(shaderProgram, "Kd");
     GLint ksLoc = glGetUniformLocation(shaderProgram, "Ks");

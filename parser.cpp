@@ -80,7 +80,8 @@ t_material parse_mtl(const char *filename)
         .ks = {0.8f, 0.8f, 0.8f},
         .ns = 0.0f,
         .d = 1.0f,
-        .illum = 2
+        .illum = 2,
+        .mtl_filename = NULL
     };
     char line[256];
 
@@ -100,6 +101,8 @@ t_material parse_mtl(const char *filename)
             sscanf(line, "d %f", &mat.d);
         else if (strncmp(line, "illum ", 6) == 0)
             sscanf(line, "illum %d", &mat.illum);
+        else if (strncmp(line, "mtllib ", 8) == 0)
+            sscanf(line, "mtllib %s", mat.mtl_filename);
     }
 
     fclose(file);
@@ -141,6 +144,9 @@ t_obj_data  parse_obj(const char *filename) {
                 add_face(&f_list, f2);
                 f_count += 2;
             }
+        }
+        else if (strncmp(line, "mtllib ", 8) == 0){
+            sscanf(line, "mtllib %s", empty_data.mtl_filename);
         }
     }
     fclose(file);

@@ -26,6 +26,7 @@ typedef struct s_material {
     float ns;       // Specular exponent (Shininess)
     float d;        // Dissolve (Opacity)
     int   illum;    // Illumination model
+    char  mtl_filename[256]; // Material library filename (if specified)
 } t_material;
 
 
@@ -56,6 +57,7 @@ typedef struct s_obj_data {
     int     v_count;
     t_face  *faces;
     int     f_count;
+    char    mtl_filename[256];
 } t_obj_data;
 
 
